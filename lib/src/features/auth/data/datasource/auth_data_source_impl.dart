@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:coffee/src/core/config/dio_config.dart';
 import 'package:coffee/src/core/either/either.dart';
 import 'package:coffee/src/core/faileur/failures.dart';
 import 'package:coffee/src/core/utils/color_print.dart';
@@ -15,8 +16,8 @@ class AuthDataSourceImpl extends AuthDataSource {
   }) async {
     try {
       printColor('REGISTER request body: $userInfo', 'yellow');
-      final res = await Dio().post(
-        'https://api-service.fintechhub.uz/register/',
+      final res = await DioConfig.client.post(
+        '/register/',
         data: userInfo,
       );
 
@@ -66,6 +67,8 @@ class AuthDataSourceImpl extends AuthDataSource {
           res.statusCode! >= 200 &&
           res.statusCode! < 300) {
         printColor('LOGIN success: ${res.data}', 'green');
+        GetStorage().write("refreshToken", res.data['tokens']['refresh']);
+        GetStorage().write("accessToken", res.data['tokens']['access']);
         // ignore: void_checks
         return Right('success');
       } else {

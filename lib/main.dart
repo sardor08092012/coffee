@@ -5,14 +5,19 @@ import 'package:coffee/src/features/auth/domain/usecase/auth_confirmCode_usecase
 import 'package:coffee/src/features/auth/domain/usecase/auth_login_usecase.dart';
 import 'package:coffee/src/features/auth/domain/usecase/auth_register_usecase.dart';
 import 'package:coffee/src/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:coffee/src/features/auth/presentation/screens/sign_in_screen.dart';
+import 'package:coffee/src/features/splash/screens/loading_screen.dart';
 import 'package:coffee/src/features/splash/screens/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
 
-void main() {
+void main() async {
+  await GetStorage.init();
   final authRepository = AuthRepoImpl(
     authDataSource: AuthDataSourceImpl(),
   );
+  print('user current token access ${GetStorage().read('accessToken')}');
 
   runApp(
     MultiBlocProvider(
@@ -47,7 +52,9 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.light(primary: AppColors.primary),
       ),
-      home: SplashScreen(),
+      home: GetStorage().read('refreshToken') != null
+          ? LoadingScreen()
+          : SignInScreen(),
     );
   }
 }
