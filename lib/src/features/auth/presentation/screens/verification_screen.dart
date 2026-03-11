@@ -4,6 +4,7 @@ import 'package:coffee/src/core/const/colors/app_colors.dart';
 import 'package:coffee/src/core/utils/formater_time.dart';
 import 'package:coffee/src/core/utils/snackbar_service.dart';
 import 'package:coffee/src/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:coffee/src/features/home/presentation/screens/home_screen_light.dart';
 import 'package:coffee/src/features/splash/screens/loading_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -60,7 +61,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const LoadingScreen(),
+                  builder: (context) => const HomeScreenLight(),
                 ),
                 (_) => false,
               );
